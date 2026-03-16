@@ -90,3 +90,13 @@ Empty word list: What if your word list is empty, or the random.choice() fails?
 Data/state bugs:
 Display synchronization: If you show the word as "_ _ R D", and it gets updated incorrectly, who's responsible? The display function or the state tracker?
 Leaked state: If the player plays twice in one program run, do old guessed letters carry over from game 1 to game 2?
+
+
+# autoplayer assignment:
+
+Idea:
+the user need to be abble to choose if hr want to play auto mode or classique mode 
+ it will guess the letters that has the more chances to be in the word
+ first the game as to aks if it going to be auto game or not
+ Strategy:
+Use frequency order: E A R I O T N S

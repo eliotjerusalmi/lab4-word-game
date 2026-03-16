@@ -11,6 +11,31 @@ def validate_guess(guess: str) -> bool:
     """
     return len(guess) == 1 and guess.isalpha()
 
+mode = input("Choose mode: (1) Play yourself  (2) Auto Play: ")
+import random
+
+guessed_letters = []
+
+alphabet = "abcdefghijklmnopqrstuvwxyz"
+
+words = ["apple", "banana", "orange", "grape", "melon"]
+
+secret_word = random.choice(words)
+
+print("Secret word chosen")
+
+for letter in alphabet:
+
+    print("Computer guesses:", letter)
+
+    guessed_letters.append(letter)
+
+    if letter in secret_word:
+        print("Correct!")
+
+    if all(l in guessed_letters for l in secret_word):
+        print("The computer found the word:", secret_word)
+        break
 
 def update_game_state(
     secret_word: str,
@@ -50,3 +75,13 @@ def update_game_state(
     new_lives = lives if is_correct else lives - 1
 
     return new_guessed_letters, new_lives
+
+# auto player mode 
+guessed_letters = []
+
+alphabet = "abcdefghijklmnopqrstuvwxyz"
+
+for letter in alphabet:
+    if letter not in guessed_letters:
+        guessed_letters.append(letter)
+        print("Computer guesses:", letter)
